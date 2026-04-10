@@ -1,0 +1,90 @@
+import numpy as np
+
+def reduce_size_no_formula(image, height_win, width_win, stride):
+    H, W = image.shape
+    
+    output_rows = []
+    r = 0
+    
+    # Slide vertically while the window fits
+    while r + height_win <= H:
+        row_values = []
+        c = 0
+        
+        # Slide horizontally while the window fits
+        while c + width_win <= W:
+            window = image[r:r+height_win, c:c+width_win]
+            row_values.append(window.mean())
+            c += stride
+        
+        output_rows.append(row_values)
+        r += stride
+    
+    return np.array(output_rows, dtype=float)
+
+
+
+
+
+
+
+
+
+
+  import numpy as np
+
+def reduce_size_no_formula_padding(image, height_win, width_win, stride, pad_value=0):
+    # Simple padding: add half-window on each side
+    pad_h = height_win // 2
+    pad_w = width_win // 2
+
+    padded = np.pad(image,
+                    ((pad_h, pad_h), (pad_w, pad_w)),
+                    mode="constant",
+                    constant_values=pad_value)
+
+    H, W = padded.shape
+    
+    output_rows = []
+    r = 0
+    
+    while r + height_win <= H:
+        row_values = []
+        c = 0
+        while c + width_win <= W:
+            window = padded[r:r+height_win, c:c+width_win]
+            row_values.append(window.mean())
+            c += stride
+        output_rows.append(row_values)
+        r += stride
+        
+    return np.array(output_rows, dtype=float)
+
+
+
+
+
+
+
+
+
+
+
+
+  def reduce_size_debug(image, height_win, width_win, stride):
+    H, W = image.shape
+    out = []
+    r = 0
+    while r + height_win <= H:
+        row = []
+        c = 0
+        while c + width_win <= W:
+            print(f"Window start: (r={r}, c={c})")
+            window = image[r:r+height_win, c:c+width_win]
+            print(window, "mean =", window.mean(), "\n")
+            row.append(window.mean())
+            c += stride
+        out.append(row)
+        r += stride
+    return np.array(out)
+``
